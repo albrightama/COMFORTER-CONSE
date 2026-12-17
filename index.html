@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152e">
+<meta name="description" content="Personalise the Comforter Praise Band Music Concert flyer with your photo and message.">
+<title>Personalise the Music Concert Flyer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">♪</span><span>COMFORTER PRAISE BAND<small>FLYER PERSONALISER</small></span></div>
+  <span class="top-note">Make it yours · Share the invitation</span>
+</header>
+<main class="layout">
+  <section class="editor">
+    <div class="intro">
+      <p class="eyebrow">YOUR INVITATION, YOUR WAY</p>
+      <h1>Personalise the flyer</h1>
+      <p>Add your photograph and a personal greeting. The original concert artwork and event information stay in place.</p>
+    </div>
+
+    <section class="panel">
+      <div class="panel-title"><span class="step">01</span><div><h2>Your photograph</h2><p>Choose a portrait from your phone or device.</p></div></div>
+      <label class="upload-button" for="photoInput"><span>＋</span> Choose photograph</label>
+      <input id="photoInput" type="file" accept="image/*" hidden>
+      <p class="hint" id="photoStatus">No photo selected yet.</p>
+      <div class="photo-tools">
+        <label for="zoom">Zoom photo <output id="zoomValue">1.0×</output></label>
+        <input id="zoom" type="range" min="1" max="3" step=".01" value="1" disabled>
+        <p class="hint">Drag the photo inside the preview to reposition it. Use the slider to zoom and crop.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span class="step">02</span><div><h2>Your personal write-up</h2><p>These details appear in the open space above the concert title.</p></div></div>
+      <label class="field-label" for="fullName">Full name</label>
+      <input id="fullName" type="text" maxlength="48" placeholder="Enter your full name">
+      <label class="field-label" for="message">Personal message / greeting</label>
+      <textarea id="message" rows="3" maxlength="120" placeholder="Example: I am inviting you to worship with us!"></textarea>
+      <label class="field-label" for="extra">Other details (optional)</label>
+      <input id="extra" type="text" maxlength="65" placeholder="e.g. I look forward to seeing you">
+      <p class="hint">Keep messages short so they fit neatly in the available space.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span class="step">03</span><div><h2>Finish and share</h2><p>Preview your design, then save or share it.</p></div></div>
+      <div class="actions">
+        <button class="primary" id="downloadPng">Download PNG</button>
+        <button class="secondary" id="downloadJpg">Download JPG</button>
+        <button class="share" id="shareBtn">Share flyer</button>
+      </div>
+      <p class="hint" id="actionStatus" aria-live="polite">Your finished flyer is generated on your device.</p>
+    </section>
+    <p class="privacy-note">Your photo and text are processed in this browser. They are not uploaded to this website.</p>
+  </section>
+
+  <section class="preview-area">
+    <div class="preview-heading"><div><p class="eyebrow">LIVE PREVIEW</p><h2>Your personalised flyer</h2></div><span class="live-dot">LIVE</span></div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="flyerCanvas" aria-label="Live preview of the personalised event flyer"></canvas>
+      <div class="empty-hint" id="emptyHint"><span>＋</span><b>Your photo will appear here</b><small>Choose a photograph to get started</small></div>
+    </div>
+    <p class="preview-tip">Tip: On a phone, drag directly on the photo to adjust its position.</p>
+    <details class="design-note"><summary>What can I edit?</summary><p>Your photo, name, greeting and optional personal detail are placed only in the open blue area above “MUSIC CONCERT”. All original flyer artwork and event details remain unchanged.</p></details>
+  </section>
+</main>
+<footer><span>COMFORTER PRAISE BAND</span><span>Music Concert · 20 December 2026</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
